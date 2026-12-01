@@ -19,7 +19,7 @@ body{
 #app{position:fixed;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr)}
 
 #hud{
-  display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 14px;
+  display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 14px 8px calc(88px + env(safe-area-inset-left));
   border-bottom:1px solid rgba(30,58,74,.12);min-width:0;
   /* minst 80 px: Kotten (56 px + 12 px kant) ska hamna helt i raden och aldrig
      över spelplanen. Duken mäter sig själv med ResizeObserver, så den tål det. */
@@ -104,7 +104,7 @@ body{
   .spela{min-height:48px;font-size:18px}
 }
 @media (max-width:560px){
-  #hud{padding:6px 8px;gap:6px}
+  #hud{padding:6px 8px 6px calc(88px + env(safe-area-inset-left));gap:6px}
   #vinkel{order:4;flex:1 1 100%;font-size:15px;padding-bottom:2px}
   .chip{width:40px;height:40px}
   #vinkel{font-size:15px}
