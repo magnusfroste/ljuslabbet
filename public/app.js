@@ -358,16 +358,42 @@
     var T = lv.target;
     ctx.save();
     ctx.translate(T.x, T.y);
+    // a light bulb: glass, filament and screw base, in the same circle as before
+    var R = Math.max(34, 24 / S.skala);
     ctx.beginPath();
-    ctx.arc(0, 0, Math.max(34, 24 / S.skala), 0, Math.PI * 2);
+    ctx.arc(0, -R * 0.22, R * 0.74, Math.PI * 0.78, Math.PI * 2.22);
+    ctx.lineTo(R * 0.3, R * 0.5);
+    ctx.lineTo(-R * 0.3, R * 0.5);
+    ctx.closePath();
     ctx.fillStyle = traff ? '#FFC93C' : '#E7DCC7';
     ctx.fill();
     ctx.strokeStyle = traff ? '#C98A12' : 'rgba(120,100,70,0.5)';
     ctx.lineWidth = 3;
     ctx.stroke();
     ctx.beginPath();
-    ctx.arc(0, 0, Math.max(12, 9 / S.skala), 0, Math.PI * 2);
-    ctx.fillStyle = traff ? '#FFF6D8' : '#CFC2A8';
+    ctx.moveTo(-R * 0.18, R * 0.42);
+    ctx.lineTo(-R * 0.18, -R * 0.12);
+    ctx.lineTo(-R * 0.09, -R * 0.3);
+    ctx.lineTo(0, -R * 0.12);
+    ctx.lineTo(R * 0.09, -R * 0.3);
+    ctx.lineTo(R * 0.18, -R * 0.12);
+    ctx.lineTo(R * 0.18, R * 0.42);
+    ctx.strokeStyle = traff ? '#FFF6D8' : '#A8987A';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+    ctx.fillStyle = '#8B8F94';
+    ctx.fillRect(-R * 0.32, R * 0.5, R * 0.64, R * 0.36);
+    ctx.strokeStyle = '#5F6368';
+    ctx.lineWidth = 2;
+    for (var g = 1; g < 3; g++) {
+      ctx.beginPath();
+      ctx.moveTo(-R * 0.32, R * 0.5 + g * R * 0.12);
+      ctx.lineTo(R * 0.32, R * 0.5 + g * R * 0.12);
+      ctx.stroke();
+    }
+    ctx.fillStyle = '#4A4E52';
+    ctx.beginPath();
+    ctx.arc(0, R * 0.9, R * 0.12, 0, Math.PI);
     ctx.fill();
     if (traff) {
       ctx.strokeStyle = 'rgba(255,201,60,0.85)';
