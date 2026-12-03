@@ -193,9 +193,10 @@
   document.getElementById('nasta').addEventListener('click', function () {
     var n = S.niva + 1;
     if (n < F.LEVELS.length) startaNiva(n);
-    else { klar.hidden = true; startskarm.hidden = false; S.lage = 'start'; ritaChips(); }
+    else { try { if (window.__rostStopp) window.__rostStopp(); } catch (e) {} klar.hidden = true; startskarm.hidden = false; S.lage = 'start'; ritaChips(); }
   });
   document.getElementById('stangKlar').addEventListener('click', function () {
+    try { if (window.__rostStopp) window.__rostStopp(); } catch (e) {}
     klar.hidden = true;
     startskarm.hidden = false;
     S.lage = 'start';
