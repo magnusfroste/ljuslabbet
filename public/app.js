@@ -48,9 +48,13 @@
   function passaIn() {
     var r = scen.getBoundingClientRect();
     var dpr = Math.min(2, window.devicePixelRatio || 1);
-    S.skala = Math.min(r.width / W, r.height / H);
+    // När panelen "Nivå klar" syns ritas experimentet ovanför den, så att inget döljs.
+    var panel = klar && !klar.hidden && klar.firstElementChild;
+    var nedre = panel ? Math.max(0, r.bottom - panel.getBoundingClientRect().top) : 0;
+    var hojd = Math.max(120, r.height - nedre);
+    S.skala = Math.min(r.width / W, hojd / H);
     S.ox = (r.width - W * S.skala) / 2;
-    S.oy = (r.height - H * S.skala) / 2;
+    S.oy = (hojd - H * S.skala) / 2;
     canvas.width = Math.round(r.width * dpr);
     canvas.height = Math.round(r.height * dpr);
     canvas.style.width = r.width + 'px';
@@ -80,7 +84,7 @@
     S.hintVisad = false;
     S.sistaRo = performance.now();
     startskarm.hidden = true;
-    klar.hidden = true;
+    klar.hidden = true; passaIn();
     tipsEl.hidden = true;
     ritaChips();
     tala(lv.intro);
@@ -154,7 +158,9 @@
     if (S.drag && S.lage === 'spel') {
       var m = S.speglar[S.drag.i];
       var r = snappa(S.drag.i, m.th);
-      if (r.snapp) { m.th = r.th; uppdatera(); }
+      if (r.snapp) m.th = r.th;
+      S.drag = null;
+      uppdatera();
     }
     S.drag = null;
   }
@@ -166,7 +172,7 @@
     b.addEventListener('click', function () {
       if (S.lage === 'start') return;
       S.lage = 'spel';
-      klar.hidden = true;
+      klar.hidden = true; passaIn();
       vrid(S.vald, parseFloat(b.dataset.d));
     });
   });
@@ -193,11 +199,11 @@
   document.getElementById('nasta').addEventListener('click', function () {
     var n = S.niva + 1;
     if (n < F.LEVELS.length) startaNiva(n);
-    else { try { if (window.__rostStopp) window.__rostStopp(); } catch (e) {} klar.hidden = true; startskarm.hidden = false; S.lage = 'start'; ritaChips(); }
+    else { try { if (window.__rostStopp) window.__rostStopp(); } catch (e) {} klar.hidden = true; passaIn(); startskarm.hidden = false; S.lage = 'start'; ritaChips(); }
   });
   document.getElementById('stangKlar').addEventListener('click', function () {
     try { if (window.__rostStopp) window.__rostStopp(); } catch (e) {}
-    klar.hidden = true;
+    klar.hidden = true; passaIn();
     startskarm.hidden = false;
     S.lage = 'start';
     ritaChips();
@@ -229,7 +235,8 @@
       miss = Math.min(miss, F.distToSeg(lv.target, r.pts[i], r.pts[i + 1]));
     }
     var traff = miss < 30;
-    if (traff && !S.traff && S.lage === 'spel') klaraNiva();
+    // Klart först när eleven släppt spegeln och strålen träffar – inte i förbifarten mitt i ett drag.
+    if (traff && S.lage === 'spel' && !S.drag) klaraNiva();
     S.traff = traff;
     rita(r, traff);
     skrivVinklar(r);
@@ -446,6 +453,7 @@
     document.getElementById('klar-stjarna').textContent = '★';
     document.getElementById('nasta').textContent = S.niva + 1 < F.LEVELS.length ? 'Nästa nivå' : 'Spela igen';
     klar.hidden = false;
+    passaIn();
   }
 
   // ---------- klocka ----------

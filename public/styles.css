@@ -122,3 +122,18 @@ body{
 .rost-kredit summary{cursor:pointer;list-style:none}
 .rost-kredit summary::-webkit-details-marker{display:none}
 .rost-kredit p{text-align:left;margin:6px 0 0}
+
+/* Nivån klar: en panel längst ned i stället för en skärm över allt, så att experimentet
+   står kvar och eleven kan titta på det hon ställt in innan hon går vidare. */
+#klarskarm{
+  inset:auto 0 0 0;display:flex;justify-content:center;background:transparent;
+  pointer-events:none;overflow:visible;
+}
+#klarskarm .ark{
+  pointer-events:auto;width:100%;max-width:640px;background:#fff;
+  border-radius:20px 20px 0 0;box-shadow:0 -6px 24px rgba(30,58,74,.18);
+  padding:14px 20px calc(16px + env(safe-area-inset-bottom));
+}
+#klarskarm .stor-stjarna{font-size:34px;line-height:1;margin:0}
+#klarskarm h2{margin:4px 0 2px;font-size:22px}
+#klarskarm p{margin:0 0 10px}
